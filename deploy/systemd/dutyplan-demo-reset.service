@@ -1,0 +1,12 @@
+# Dutyplan's demo plan is put back (github.com/gunnaringe/dutyplan, demo/README.md): run by dutyplan-demo-reset.timer, in
+# the user dutyplan's own systemd (installed into /etc/systemd/user/, for that user only). The demo is the plan of the
+# edit link DUTYPLAN_DEMO_URL in dutyplan.env (also «Try the demo» on the start page); without one this does nothing.
+# The restore goes to the app itself inside its container, through that edit link (RestorePlan), as any script could.
+[Unit]
+Description=Dutyplan demo: put the demo plan back
+ConditionUser=dutyplan
+
+[Service]
+Type=oneshot
+ExecCondition=/bin/grep -q '^DUTYPLAN_DEMO_URL=.' /etc/sermon-studio/dutyplan.env
+ExecStart=/usr/bin/podman exec dutyplan sh -c 'exec python3 /usr/local/share/dutyplan/demo-restore.py "$DUTYPLAN_DEMO_URL" --via http://127.0.0.1:8080'
