@@ -1,0 +1,10 @@
+# Every night at 03:10 (the machine's time zone), Dutyplan's demo plan is put back.
+[Unit]
+Description=Dutyplan demo: put the demo plan back every night
+ConditionUser=dutyplan
+
+[Timer]
+OnCalendar=*-*-* 03:10:00
+
+[Install]
+WantedBy=timers.target
