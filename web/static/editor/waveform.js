@@ -100,10 +100,11 @@ export function waveformPart(ed) {
         extra(button(t('Hear end'), t('Play the last 5 s of the sermon'), hearEnd)),
         extra(button(t('Hear the whole sermon'), t('Play all the sections as they will be published (p)'), playSelection)),
         h('span', { class: 'sep' }),
-        extra(h('span', { class: 'zoom' },
+        // The zoom is always shown, on a phone too (its own row), to find the exact start.
+        h('span', { class: 'zoom' },
           button('−', t('Zoom out (-)'), () => { zoom.value = Math.max(0, +zoom.value - 10); applyZoom(); }),
           zoom,
-          button('+', t('Zoom in (+)'), () => { zoom.value = Math.min(100, +zoom.value + 10); applyZoom(); }))),
+          button('+', t('Zoom in (+)'), () => { zoom.value = Math.min(100, +zoom.value + 10); applyZoom(); })),
         clock));
     waveSection.replaceChildren(
       // On a phone these stay under the header while the sections and cuts scroll (.wave-stick).
