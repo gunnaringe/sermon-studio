@@ -1108,6 +1108,10 @@ test('shares: make a code in the studio, send a recording with the link', async 
   await expect(up.locator('header .brand img')).toHaveAttribute('src', /^blob:/);
   await expect.poll(() => up.locator('header .brand img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await up.screenshot({ path: path.join(shots, 'share-upload-logo.png') });
+  // Copy link gives the link with the code back, to save.
+  await up.getByRole('button', { name: 'Copy link' }).click();
+  await expect(up.getByText('Link copied.')).toBeVisible();
+  expect(await up.evaluate(() => navigator.clipboard.readText())).toBe(link);
   expect((await page.request.delete('api/logo?tenant=first-church')).ok()).toBe(true);
   await expect(up.locator('.chip', { hasText: '3 more files' })).toBeVisible();
   await expect(up.locator('.chip', { hasText: 'until 2099-12-31 23:59' })).toBeVisible();

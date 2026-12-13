@@ -79,7 +79,7 @@ Each can have a label, which shows on the waveform.
   lists them all.
 - **On a phone:** every page fits the screen. Drag a finger along the waveform to select (up and
   down still scrolls the page); the section edges are wider to grab; cut with *Cut out here* and *End the cut here*, and
-  zoom with the buttons.
+  zoom with the slider under the waveform (always shown, a row of its own) or its buttons.
 - **The page** has five parts: **Input file** (one line with the recording's name, size, length and whether it is
   stereo or mono in effect, which opens to its format, how it came and its metadata; and *Download original*), **Edit** (the
   waveform, sections, cuts and fades), **Metadata added to the file** (title, artist, album), **Processing**, **Intro and
@@ -242,7 +242,8 @@ People without a login send recordings to a church's inbox with a code. **Shares
 header, next to the gear) lists them, and **New upload share** makes one: a name, the file
 types (all supported audio, or some of them), the max file size, and optionally how many files, how much
 in all and an expiry. The code (`XXXX-XXXX-XXXX-XXXX`, 80 bits) and a link with it (`<share-url>#code=...`)
-are shown once, each with a button that copies it, and the link also as a QR code to point a phone at; the church keeps only a hash,
+are shown once, each with a button that copies it, and the link also as a QR code to point a phone at (the share page takes the code
+out of the address bar, and offers *Copy link* to save the link with it and come back without typing it); the church keeps only a hash,
 in `<church>/shares.json`, with the uploads made (name, size, address, time). A share can be paused:
 its code is refused at once, also mid-upload (after a confirmation, if someone is uploading), until you
 resume it, so the same code works again. A paused share, or one that has ended (expired, used up, full),

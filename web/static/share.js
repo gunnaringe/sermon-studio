@@ -2,7 +2,7 @@
 // then drop recordings, or, with the code of a download share, download the
 // sermon it gives (sharedownload.go). Every request carries the code in the Share-Code
 // header; the code is kept in sessionStorage (this tab only), never in the
-// address bar once read. Files are sent in chunks, so they pass Cloudflare's
+// address bar once read (Copy link gives a link with it, to save). Files are sent in chunks, so they pass Cloudflare's
 // limits and continue after a dropped connection or a reload.
 import { h, formatSize, formatDateTime } from './util.js';
 import { t, tn, tr, lang, LANGS, setLang } from './i18n.js';
@@ -143,6 +143,20 @@ function otherCode() {
   } }, t('Use another code'));
 }
 
+// copyLink gives the page's link with the code (#code=..., read by codeFromLink), to save and come back
+// without typing the code; the address bar itself never shows the code.
+function copyLink() {
+  const link = location.origin + location.pathname + '#code=' + code;
+  const note = h('span', { class: 'muted', role: 'status' });
+  const button = h('button', { type: 'button', name: 'copy-link', onclick: async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      note.textContent = t('Link copied.');
+    } catch { note.replaceChildren(t('Select the link and copy it.'), ' ', h('a', { href: link }, link)); }
+  } }, t('Copy link'));
+  return h('p', { class: 'muted copy-link' }, t('Save the link to come back without typing the code.'), ' ', button, ' ', note);
+}
+
 function showUpload() {
   setHeading(t('Send a recording'), info.church);
   showLogo();
@@ -175,6 +189,7 @@ function showUpload() {
     limitsLine = chips(limitParts()),
     info.state ? h('p', { class: 'error' }, t('This code cannot be used any more.')) : drop,
     input, list,
+    info.state ? '' : copyLink(),
     h('p', { class: 'muted' }, t('Keep this page open until every file is received.'), ' ', otherCode()));
 }
 
@@ -324,6 +339,7 @@ function showDownload() {
     !ended && preparing.length ? h('p', { class: 'muted preparing' },
       t('Being prepared: {what}. Open this page again in a little while.', { what: preparing.join(', ') })) : '',
     status,
+    ended ? '' : copyLink(),
     h('p', { class: 'muted' }, otherCode()));
 }
 
