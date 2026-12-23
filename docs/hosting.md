@@ -104,6 +104,11 @@ and the models.
 **The demo** starts afresh every night at 03:00, and with every restart. Its recording is downloaded once into
 `/srv/sermon-studio-demo/seed`; an intro and outro go in its `clips/` (`demo/README.md`).
 
+**Dutyplan's demo plan** is put back every night at 03:10 (`dutyplan-demo-reset.timer`, as the user `dutyplan`), when
+`DUTYPLAN_DEMO_URL` in `dutyplan.env` holds an edit link to it: the app's own `demo-restore.py` sends the demo through
+that link (Dutyplan's `demo/README.md`). The link is made once, signed in: an organisation and a plan for the demo,
+*Share → Can edit*, never running out. The same address is «Try the demo» on Dutyplan's start page.
+
 ## What needs a backup
 
 (With object storage, [docs/object-storage.md](object-storage.md), the bucket will hold the churches; it is not used yet.)

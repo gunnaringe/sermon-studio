@@ -87,8 +87,10 @@ for f in "$here"/quadlet/*.container; do
 done
 put "$here/systemd/sermon-studio-demo-reset.service" /etc/systemd/user/sermon-studio-demo-reset.service 0644 || true
 put "$here/systemd/sermon-studio-demo-reset.timer" /etc/systemd/user/sermon-studio-demo-reset.timer 0644 || true
+put "$here/systemd/dutyplan-demo-reset.service" /etc/systemd/user/dutyplan-demo-reset.service 0644 || true
+put "$here/systemd/dutyplan-demo-reset.timer" /etc/systemd/user/dutyplan-demo-reset.timer 0644 || true
 put "$here/systemd/podman-auto-update.conf" /etc/systemd/user/podman-auto-update.timer.d/sermon-studio.conf 0644 || true
-systemctl --global enable --quiet podman-auto-update.timer sermon-studio-demo-reset.timer
+systemctl --global enable --quiet podman-auto-update.timer sermon-studio-demo-reset.timer dutyplan-demo-reset.timer
 put "$here/systemd/sermon-studio-egress.service" /etc/systemd/system/sermon-studio-egress.service 0644 && egress_changed=1 || true
 systemctl daemon-reload
 systemctl enable --quiet sermon-studio-egress.service
@@ -100,6 +102,7 @@ for u in "${apps[@]}"; do
   as "$u" systemctl --user daemon-reload
   as "$u" systemctl --user start podman-auto-update.timer
   [ "$u" = sermon-studio-demo ] && as "$u" systemctl --user start sermon-studio-demo-reset.timer
+  [ "$u" = dutyplan ] && as "$u" systemctl --user start dutyplan-demo-reset.timer
   for unit in $(cd /etc/containers/systemd/users/"$(id -u "$u")" && ls *.container | sed 's/\.container$/.service/'); do
     if [[ " ${restart[$u]:-} " == *" $unit "* ]]; then verb=restart; else verb=start; fi
     # A unit whose settings are not there yet is skipped by its ConditionPathExists, not failed.
